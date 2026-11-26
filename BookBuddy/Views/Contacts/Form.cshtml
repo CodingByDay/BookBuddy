@@ -1,0 +1,74 @@
+@model ContactDto
+@{
+    bool isEdit = ViewBag.Id != null;
+    List<Loan> loans = ViewBag.Loans;
+    if (isEdit)
+    {
+        ViewData["Title"] = "Izmena kontakta";
+    }
+    else
+    {
+        ViewData["Title"] = "Novi kontakt";
+    }
+}
+
+<p><a asp-action="Index">&larr; Nazad na kontakte</a></p>
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@ViewBag.Id" method="post" class="col-md-6 mb-4">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="FirstName" class="form-label">Ime</label>
+            <input asp-for="FirstName" id="firstName" class="form-control">
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="LastName" class="form-label">Prezime</label>
+            <input asp-for="LastName" id="lastName" class="form-control">
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label">Telefon</label>
+        <input asp-for="Phone" id="phone" class="form-control">
+        <span id="phoneError" asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" id="email" class="form-control">
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Note" class="form-label">Napomena</label>
+        <textarea asp-for="Note" id="note" class="form-control"></textarea>
+        <span asp-validation-for="Note" class="text-danger"></span>
+    </div>
+    <p class="text-muted small">Potrebno je uneti bar telefon ili email.</p>
+    <button id="saveContactBtn" type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-link">Otkaži</a>
+</form>
+
+@if (isEdit)
+{
+    <h2 class="h5">Istorija pozajmica</h2>
+    <table class="table">
+        <thead>
+            <tr><th>Knjiga</th><th>Pozajmljeno</th><th>Rok</th><th>Vraćeno</th></tr>
+        </thead>
+        <tbody>
+            @foreach (Loan loan in loans)
+            {
+                <tr class="@(loan.IsOverdue() ? "overdue" : "")">
+                    <td><a asp-controller="Collection" asp-action="Details" asp-route-id="@loan.CollectionItemId">@loan.CollectionItem.Book.Title</a></td>
+                    <td>@Labels.Date(loan.LentOn)</td>
+                    <td>@Labels.Date(loan.DueDate)</td>
+                    <td>@(loan.ReturnedOn == null ? "kod kontakta" : Labels.Date(loan.ReturnedOn))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (loans.Count == 0)
+    {
+        <p class="text-muted">Ovaj kontakt još nije pozajmljivao knjige.</p>
+    }
+}

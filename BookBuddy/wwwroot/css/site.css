@@ -1,0 +1,5 @@
+/* Zakasnele pozajmice su crvene */
+tr.overdue td {
+  color: #b91c1c;
+  font-weight: 600;
+}

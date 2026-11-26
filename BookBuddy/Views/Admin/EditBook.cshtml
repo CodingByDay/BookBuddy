@@ -1,0 +1,43 @@
+@model BookDto
+@{
+    ViewData["Title"] = "Izmena knjige";
+}
+
+<h1>Izmena knjige</h1>
+
+<form asp-action="EditBook" asp-route-id="@ViewBag.Id" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Naslov</label>
+        <input asp-for="Title" class="form-control">
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Author" class="form-label">Autor</label>
+        <input asp-for="Author" class="form-control">
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Isbn13" class="form-label">ISBN-13</label>
+            <input asp-for="Isbn13" class="form-control">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="PublishedYear" class="form-label">Godina izdanja</label>
+            <input asp-for="PublishedYear" class="form-control">
+            <span asp-validation-for="PublishedYear" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Publisher" class="form-label">Izdavač</label>
+            <input asp-for="Publisher" class="form-control">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Pages" class="form-label">Broj strana</label>
+            <input asp-for="Pages" class="form-control">
+            <span asp-validation-for="Pages" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-link">Otkaži</a>
+</form>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BookBuddy.Tests/BookBuddy.Tests.csproj" />
+  <Project Path="BookBuddy.UiTests/BookBuddy.UiTests.csproj" />
+  <Project Path="BookBuddy/BookBuddy.csproj" />
+</Solution>

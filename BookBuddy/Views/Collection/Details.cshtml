@@ -1,0 +1,144 @@
+@model CollectionItem
+@{
+    ViewData["Title"] = Model.Book.Title;
+    List<Contact> contacts = ViewBag.Contacts;
+    List<Loan> loans = ViewBag.Loans;
+    Loan activeLoan = ViewBag.ActiveLoan;
+}
+
+<p><a asp-action="Index">&larr; Nazad na kolekciju</a></p>
+
+<h1>@Model.Book.Title</h1>
+<p class="text-muted mb-1">@Model.Book.Author</p>
+<p><span id="statusBadge" class="badge @Labels.StatusBadge(Model.Status)">@Labels.Status(Model.Status)</span></p>
+
+<dl class="row">
+    <dt class="col-sm-2">ISBN</dt><dd class="col-sm-10">@Model.Book.Isbn13</dd>
+    <dt class="col-sm-2">Godina</dt><dd class="col-sm-10">@Model.Book.PublishedYear</dd>
+    <dt class="col-sm-2">Dodata</dt><dd class="col-sm-10">@Labels.Date(Model.AddedAt)</dd>
+</dl>
+
+@if (activeLoan != null)
+{
+    <div class="card mb-4 @(activeLoan.IsOverdue() ? "border-danger" : "border-warning")">
+        <div class="card-body">
+            <h2 class="h5">Trenutno kod: @activeLoan.Contact.FullName()</h2>
+            <p class="mb-2">
+                Pozajmljena: @Labels.Date(activeLoan.LentOn),
+                rok: @(activeLoan.DueDate == null ? "bez roka" : Labels.Date(activeLoan.DueDate))
+                @if (activeLoan.IsOverdue())
+                {
+                    <strong class="text-danger">(kasni)</strong>
+                }
+            </p>
+            <form asp-action="Return" method="post">
+                <input type="hidden" name="loanId" value="@activeLoan.Id">
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path">
+                <button id="returnBtn" type="submit" class="btn btn-success btn-sm">Vraćeno</button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (Model.Status == CopyStatus.Available)
+{
+    <form id="lendForm" asp-action="Lend" method="post" class="card card-body mb-4">
+        <h2 class="h5">Pozajmi knjigu</h2>
+        <input type="hidden" name="CollectionItemId" value="@Model.Id">
+        @if (contacts.Count == 0)
+        {
+            <p>Nemate kontakte. <a asp-controller="Contacts" asp-action="Create">Dodajte kontakt</a>.</p>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="contactSelect">Kontakt</label>
+                    <select id="contactSelect" name="ContactId" class="form-select">
+                        @foreach (Contact c in contacts)
+                        {
+                            <option value="@c.Id">@c.FullName()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="dueDate">Rok za vraćanje</label>
+                    <input id="dueDate" name="DueDate" type="date" class="form-control" value="@DateTime.Today.AddDays(30).ToString("yyyy-MM-dd")">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="loanNote">Napomena</label>
+                    <input id="loanNote" name="Note" class="form-control">
+                </div>
+            </div>
+            <div><button id="lendBtn" type="submit" class="btn btn-primary">Pozajmi</button></div>
+        }
+    </form>
+}
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card card-body mb-4">
+    <h2 class="h5">Podaci o primerku</h2>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="Location">Lokacija</label>
+            <input id="Location" name="Location" value="@Model.Location" class="form-control">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="Condition">Stanje</label>
+            <select id="Condition" name="Condition" class="form-select">
+                @foreach (BookCondition c in Enum.GetValues(typeof(BookCondition)))
+                {
+                    <option value="@c" selected="@(c == Model.Condition)">@Labels.Condition(c)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="Status">Status</label>
+            @if (Model.Status == CopyStatus.Lent)
+            {
+                <select id="Status" class="form-select" disabled>
+                    <option>Pozajmljena</option>
+                </select>
+            }
+            else
+            {
+                <select id="Status" name="Status" class="form-select">
+                    <option value="Available" selected="@(Model.Status == CopyStatus.Available)">Dostupna</option>
+                    <option value="Lost" selected="@(Model.Status == CopyStatus.Lost)">Izgubljena</option>
+                </select>
+            }
+        </div>
+    </div>
+    <div class="form-check mb-3">
+        <input id="IsRead" name="IsRead" type="checkbox" value="true" class="form-check-input" checked="@Model.IsRead">
+        <label class="form-check-label" for="IsRead">Pročitana</label>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="Notes">Napomene</label>
+        <textarea id="Notes" name="Notes" class="form-control">@Model.Notes</textarea>
+    </div>
+    <div><button type="submit" class="btn btn-primary">Sačuvaj izmene</button></div>
+</form>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="mb-4"
+      onsubmit="return confirm('Ukloniti knjigu iz kolekcije?');">
+    <button type="submit" class="btn btn-outline-danger">Ukloni iz kolekcije</button>
+</form>
+
+<h2 class="h5">Istorija pozajmica</h2>
+<table class="table">
+    <thead>
+        <tr><th>Kontakt</th><th>Pozajmljeno</th><th>Rok</th><th>Vraćeno</th><th>Napomena</th></tr>
+    </thead>
+    <tbody>
+        @foreach (Loan loan in loans)
+        {
+            <tr class="@(loan.IsOverdue() ? "overdue" : "")">
+                <td>@loan.Contact.FullName()</td>
+                <td>@Labels.Date(loan.LentOn)</td>
+                <td>@Labels.Date(loan.DueDate)</td>
+                <td>@(loan.ReturnedOn == null ? "još nije vraćena" : Labels.Date(loan.ReturnedOn))</td>
+                <td>@loan.Note</td>
+            </tr>
+        }
+    </tbody>
+</table>

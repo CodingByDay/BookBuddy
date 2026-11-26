@@ -1,0 +1,28 @@
+@model LoginDto
+@{
+    ViewData["Title"] = "Prijava";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h1>Prijava</h1>
+        <form asp-action="Login" method="post">
+            <div id="loginError" asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" id="email" type="email" class="form-control">
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Lozinka</label>
+                <input asp-for="Password" id="password" type="password" class="form-control">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <button id="loginBtn" type="submit" class="btn btn-primary">Prijavi se</button>
+            <a asp-action="Register" class="ms-2">Nemate nalog? Registrujte se</a>
+        </form>
+        <p class="text-muted small mt-4">
+            Demo nalozi: test@bookbuddy.rs / Test123! &middot; admin@bookbuddy.rs / Admin123!
+        </p>
+    </div>
+</div>
