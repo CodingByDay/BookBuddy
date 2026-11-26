@@ -1,0 +1,76 @@
+Issue Id,Issue Type,Summary,Description,Parent,Story Points,Sprint,Assignee,Labels
+1,Epic,Nalog,"Registracija, prijava, odjava, promena lozinke i upravljanje korisnicima.",,,,,
+2,Epic,Kolekcija i kontakti,"Kostur aplikacije, kolekcija knjiga i adresar kontakata.",,,,,
+3,Epic,Pozajmice,"Pozajmljivanje i vraćanje knjiga, kontrolna tabla i zakasnele pozajmice.",,,,,
+4,Epic,"Dizajn, testovi i dokumentacija","Zahtevi, UML i ER model, testiranje i završni dokument.",,,,,
+101,Task,Zahtevi (FR/NFR) i Jira/GitHub setup,"Napisati funkcionalne (FR-01 do FR-12) i nefunkcionalne (NFR-01 do NFR-08) zahteve. Postaviti Jira projekat i GitHub repozitorijum, dodati članove tima.
+
+Kriterijumi prihvatanja:
+- Zahtevi su u dokumentu i numerisani
+- Svi članovi tima imaju pristup Jira projektu i repozitorijumu",4,2,BB Sprint 1,Sara,dizajn
+102,Task,"UML: use case, klase, aktivnosti","Nacrtati u StarUML-u 3 use case dijagrama (autentifikacija, pozajmljivanje, uloge) sa tabelom slučajeva korišćenja, dijagram klasa i dijagram aktivnosti za pozajmljivanje knjige.
+
+Kriterijumi prihvatanja:
+- Dijagrami su izvezeni kao PNG i sačuvani u docs/
+- Tabela SK1-SK7 je popunjena",4,3,BB Sprint 1,Andrej,dizajn
+103,Task,"ER dijagram + baza, modeli, demo podaci","Nacrtati ER dijagram (Chen notacija). Napraviti modele (User, Book, CollectionItem, Contact, Loan), AppDbContext, migraciju i demo podatke.
+
+Kriterijumi prihvatanja:
+- ER dijagram je u docs/
+- Aplikacija pri pokretanju pravi bazu sa demo podacima",4,3,BB Sprint 1,Miloš,baza
+104,Task,Kostur projekta i izgled (Bootstrap),"Napraviti ASP.NET Core MVC projekat, zajednički layout sa Bootstrap navigacijom i početnu stranu.
+
+Kriterijumi prihvatanja:
+- Projekat se pokreće sa dotnet run na portu 5080
+- Navigacija se prikazuje na svim stranicama",2,2,BB Sprint 1,Janko,frontend
+105,Story,"Registracija, prijava i promena lozinke","Kao korisnik, želim da se registrujem, prijavim i promenim lozinku, kako bi moji podaci bili zaštićeni.
+
+Kriterijumi prihvatanja:
+- Registracija traži korisničko ime, email i lozinku (bar 8 karaktera i jedna cifra); zauzet email vraća grešku
+- Prijava sa ispravnim podacima otvara kontrolnu tablu; pogrešni podaci prikazuju poruku
+- Promena lozinke traži trenutnu lozinku
+- Lozinke se čuvaju samo kao heš (FR-01, FR-02, FR-03)",1,5,BB Sprint 2,Andrej,backend
+106,Story,"Dodavanje, izmena i pretraga knjiga u kolekciji","Kao korisnik, želim da dodajem, menjam i pretražujem knjige u svojoj kolekciji, kako bih znao šta imam i gde se nalazi.
+
+Kriterijumi prihvatanja:
+- Knjiga se dodaje iz kataloga ili ručnim unosom (naslov, autor, opciono ISBN)
+- Mogu se podesiti lokacija, stanje, pročitanost i napomena
+- Kolekcija se pretražuje po naslovu i autoru i filtrira po statusu
+- Dodavanje iste knjige dva puta vraća poruku (FR-04, FR-05)",2,5,BB Sprint 2,Janko,backend
+107,Story,Kontakti sa telefonom ili email-om,"Kao korisnik, želim da vodim kontakte osoba kojima pozajmljujem knjige, kako bih znao kako da ih kontaktiram.
+
+Kriterijumi prihvatanja:
+- Kontakt se može dodati, izmeniti i obrisati
+- Ime je obavezno, kao i bar telefon ili email u ispravnom formatu
+- Kontakt sa aktivnom pozajmicom ne može da se obriše
+- Unit testovi pokrivaju pravila validacije (FR-06)",2,5,BB Sprint 2,Sara,backend
+108,Story,Upravljanje katalogom i korisnicima,"Kao administrator, želim da menjam i brišem knjige u katalogu i brišem korisnike, kako bi podaci bili uredni.
+
+Kriterijumi prihvatanja:
+- Admin stranica je dostupna samo ulozi Admin
+- Knjiga koja je u nečijoj kolekciji ne može da se obriše
+- Admin ne može da obriše sopstveni nalog (FR-11, FR-12)",1,3,BB Sprint 2,Miloš,admin
+109,Story,Pozajmljivanje i vraćanje knjige,"Kao korisnik, želim da pozajmim knjigu kontaktu sa rokom i da je označim kao vraćenu, kako ne bih zaboravio kod koga je.
+
+Kriterijumi prihvatanja:
+- Dostupna knjiga se pozajmljuje izabranom kontaktu, status postaje Pozajmljena
+- Već pozajmljena ili izgubljena knjiga i rok u prošlosti vraćaju poruku o grešci
+- Dugme Vraćeno upisuje datum vraćanja i knjiga je ponovo Dostupna
+- Pozajmica i promena statusa čuvaju se zajedno (FR-07, FR-08)",3,5,BB Sprint 3,Janko,backend
+110,Story,Kontrolna tabla sa aktivnim i zakasnelim pozajmicama,"Kao korisnik, želim kontrolnu tablu sa brojačima i listom aktivnih pozajmica, kako bih odmah video šta kasni.
+
+Kriterijumi prihvatanja:
+- Prikazani su ukupno, dostupno, pozajmljeno, broj zakasnelih i najčešći pozajmljivač
+- Zakasnele pozajmice su crvene i prikazane prve
+- Dugme Podseti otvara email za kontakt
+- Istorija pozajmica se vidi na strani knjige i kontakta (FR-09, FR-10)",3,3,BB Sprint 3,Miloš,frontend
+111,Task,Unit i Selenium testovi,"Napisati xUnit testove za pravila pozajmljivanja i Selenium testove TC1-TC5 (prijava, pozajmljivanje, vraćanje, validacija kontakta, dodavanje knjige).
+
+Kriterijumi prihvatanja:
+- Svi testovi prolaze
+- Snimljeni su screenshotovi koda i rezultata testova",4,5,BB Sprint 3,Sara,testiranje
+112,Task,"Screenshotovi, dokument, uklanjanje komentara","Snimiti screenshotove svih stranica, Jire i GitHub-a, sastaviti dokument po šablonu i ukloniti komentare iz koda pre predaje.
+
+Kriterijumi prihvatanja:
+- Dokument prati šablon (poglavlja 1-7)
+- Komentarisana verzija je označena tagom v1.0-commented, predata verzija tagom v1.1-submission",4,3,BB Sprint 3,Andrej,dokumentacija
