@@ -3,12 +3,11 @@
     ViewData["Title"] = "Moja kolekcija";
     CopyStatus? status = ViewBag.Status;
     List<Book> books = ViewBag.Books;
-    List<ImportLog> importLogs = ViewBag.ImportLogs;
 }
 
 <h1>Moja kolekcija</h1>
 
-<details id="addPanel" class="card mb-3">
+<details id="addPanel" class="card mb-4">
     <summary id="addToggle" class="card-header">Dodaj knjigu</summary>
     <form asp-action="Add" method="post" class="card-body">
         <div class="mb-3">
@@ -56,51 +55,8 @@
                 </div>
             </div>
         </div>
-        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+        <button id="saveBookBtn" type="submit" class="btn btn-primary">Sačuvaj</button>
     </form>
-</details>
-
-<details id="importPanel" class="card mb-4">
-    <summary id="importToggle" class="card-header">Uvoz sa Goodreads-a</summary>
-    <div class="card-body">
-        <p class="small">
-            Na Goodreads-u otvorite <strong>My Books &rarr; Import and export &rarr; Export Library</strong>,
-            preuzmite CSV fajl i izaberite ga ovde. Knjige koje već imate se preskaču.
-        </p>
-        <form asp-action="Import" method="post" enctype="multipart/form-data" class="mb-3">
-            <div class="mb-3">
-                <label class="form-label" for="csvFile">Goodreads CSV fajl (do 5 MB)</label>
-                <input id="csvFile" name="file" type="file" accept=".csv" class="form-control">
-            </div>
-            <div class="form-check mb-3">
-                <input id="onlyOwned" name="onlyOwned" type="checkbox" value="true" class="form-check-input">
-                <label class="form-check-label" for="onlyOwned">Uvezi samo knjige označene kao posedovane</label>
-            </div>
-            <button id="importBtn" type="submit" class="btn btn-primary">Uvezi</button>
-        </form>
-
-        @if (importLogs.Count > 0)
-        {
-            <h2 class="h6">Istorija uvoza</h2>
-            <table class="table table-sm">
-                <thead>
-                    <tr><th>Vreme</th><th>Fajl</th><th>Ukupno</th><th>Uvezeno</th><th>Preskočeno</th></tr>
-                </thead>
-                <tbody>
-                    @foreach (ImportLog log in importLogs)
-                    {
-                        <tr>
-                            <td>@log.ImportedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
-                            <td>@log.FileName</td>
-                            <td>@log.TotalRows</td>
-                            <td>@log.ImportedCount</td>
-                            <td>@log.SkippedCount</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        }
-    </div>
 </details>
 
 <form method="get" class="row g-2 mb-3">

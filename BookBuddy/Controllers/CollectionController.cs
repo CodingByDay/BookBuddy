@@ -9,19 +9,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookBuddy.Controllers;
 
-/// CollectionController - kolekcija knjiga: pregled, dodavanje, uvoz, izmena, pozajmljivanje i vracanje
+/// CollectionController - kolekcija knjiga: pregled, dodavanje, izmena, brisanje, pozajmljivanje i vracanje
 [Authorize]
 public class CollectionController : Controller
 {
     private readonly AppDbContext db;
     private readonly LoanService loanService;
-    private readonly GoodreadsImportService importService;
 
-    public CollectionController(AppDbContext db, LoanService loanService, GoodreadsImportService importService)
+    public CollectionController(AppDbContext db, LoanService loanService)
     {
         this.db = db;
         this.loanService = loanService;
-        this.importService = importService;
     }
 
     /// GetUserId - Id ulogovanog korisnika procitan iz kolacica
@@ -30,7 +28,7 @@ public class CollectionController : Controller
         return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
     }
 
-    /// Index - lista knjiga uz filter i pretragu, forma za dodavanje i forma za uvoz sa istorijom
+    /// Index - lista knjiga uz filter po statusu i pretragu, i forma za dodavanje knjige
     public IActionResult Index(CopyStatus? status, string search)
     {
         int userId = GetUserId();
@@ -52,10 +50,6 @@ public class CollectionController : Controller
         ViewBag.Status = status;
         ViewBag.Search = search;
         ViewBag.Books = db.Books.OrderBy(b => b.Title).ToList();
-        ViewBag.ImportLogs = db.ImportLogs
-            .Where(l => l.UserId == userId)
-            .OrderByDescending(l => l.ImportedAt)
-            .ToList();
 
         List<CollectionItem> items = query.OrderBy(i => i.Book.Title).ToList();
         return View(items);
@@ -98,7 +92,7 @@ public class CollectionController : Controller
         return View(item);
     }
 
-    /// Add - dodaje knjigu iz kataloga (BookId) ili rucno unetu knjigu (naslov i autor)
+    /// Add - dodaje knjigu iz kataloga (BookId) ili rucno unetu knjigu (naslov, autor i opciono ISBN)
     [HttpPost]
     public IActionResult Add(AddToCollectionDto dto)
     {
@@ -111,9 +105,10 @@ public class CollectionController : Controller
         }
         else if (!string.IsNullOrWhiteSpace(dto.Title) && !string.IsNullOrWhiteSpace(dto.Author))
         {
-            string isbn = GoodreadsImportService.CleanIsbn(dto.Isbn);
-            if (isbn != null)
+            string isbn = null;
+            if (!string.IsNullOrWhiteSpace(dto.Isbn))
             {
+                isbn = dto.Isbn.Trim();
                 book = db.Books.FirstOrDefault(b => b.Isbn13 == isbn);
             }
             if (book == null)
@@ -152,26 +147,6 @@ public class CollectionController : Controller
 
         TempData["Success"] = "Knjiga je dodata u kolekciju.";
         return RedirectToAction("Details", new { id = item.Id });
-    }
-
-    /// Import - prima Goodreads CSV fajl (do 5 MB) i uvozi knjige u kolekciju
-    [HttpPost]
-    public IActionResult Import(IFormFile file, bool onlyOwned)
-    {
-        if (file == null || !file.FileName.ToLower().EndsWith(".csv") || file.Length > 5000000)
-        {
-            TempData["Error"] = "Izaberite CSV fajl izvezen sa Goodreads-a (do 5 MB).";
-            return RedirectToAction("Index");
-        }
-
-        ImportResult result;
-        using (Stream stream = file.OpenReadStream())
-        {
-            result = importService.Import(GetUserId(), stream, file.FileName, onlyOwned);
-        }
-
-        TempData["Success"] = "Uvezeno: " + result.Imported + " · Preskočeno: " + result.Skipped + " · Ukupno redova: " + result.Total;
-        return RedirectToAction("Index");
     }
 
     /// Edit - menja lokaciju, stanje, procitanost, napomenu i status (Dostupna ili Izgubljena)

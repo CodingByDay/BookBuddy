@@ -116,7 +116,7 @@ public static class DbSeeder
         db.SaveChanges();
     }
 
-    /// NewBook - pravi knjigu sa Open Library naslovnicom po ISBN-u
+    /// NewBook - pravi knjigu za katalog
     private static Book NewBook(string title, string author, string isbn, int year)
     {
         Book book = new Book();
@@ -124,7 +124,6 @@ public static class DbSeeder
         book.Author = author;
         book.Isbn13 = isbn;
         book.PublishedYear = year;
-        book.CoverUrl = "https://covers.openlibrary.org/b/isbn/" + isbn + "-M.jpg";
         return book;
     }
 }

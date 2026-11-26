@@ -17,7 +17,6 @@ public class Contact
     public string Phone { get; set; }
     public string Email { get; set; }
     public string Note { get; set; }
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public List<Loan> Loans { get; set; } = new List<Loan>();
 
     /// FullName - ime i prezime kontakta u jednom stringu

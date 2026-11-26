@@ -21,7 +21,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 });
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<LoanService>();
-builder.Services.AddScoped<GoodreadsImportService>();
 
 // Autentifikacija kolacicem; neulogovani korisnik se salje na stranu za prijavu
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

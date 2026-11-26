@@ -20,11 +20,7 @@ namespace BookBuddy.Data.Migrations
                     Title = table.Column<string>(type: "TEXT", nullable: false),
                     Author = table.Column<string>(type: "TEXT", nullable: false),
                     Isbn13 = table.Column<string>(type: "TEXT", nullable: true),
-                    Pages = table.Column<int>(type: "INTEGER", nullable: true),
-                    PublishedYear = table.Column<int>(type: "INTEGER", nullable: true),
-                    Publisher = table.Column<string>(type: "TEXT", nullable: true),
-                    CoverUrl = table.Column<string>(type: "TEXT", nullable: true),
-                    GoodreadsId = table.Column<string>(type: "TEXT", nullable: true)
+                    PublishedYear = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -60,7 +56,6 @@ namespace BookBuddy.Data.Migrations
                     Condition = table.Column<string>(type: "TEXT", nullable: false),
                     Location = table.Column<string>(type: "TEXT", nullable: true),
                     IsRead = table.Column<bool>(type: "INTEGER", nullable: false),
-                    AcquiredOn = table.Column<DateTime>(type: "TEXT", nullable: true),
                     Notes = table.Column<string>(type: "TEXT", nullable: true),
                     AddedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
@@ -92,38 +87,13 @@ namespace BookBuddy.Data.Migrations
                     LastName = table.Column<string>(type: "TEXT", nullable: false),
                     Phone = table.Column<string>(type: "TEXT", nullable: true),
                     Email = table.Column<string>(type: "TEXT", nullable: true),
-                    Note = table.Column<string>(type: "TEXT", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    Note = table.Column<string>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Contacts", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Contacts_Users_UserId",
-                        column: x => x.UserId,
-                        principalTable: "Users",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "ImportLogs",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    UserId = table.Column<int>(type: "INTEGER", nullable: false),
-                    FileName = table.Column<string>(type: "TEXT", nullable: false),
-                    ImportedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    TotalRows = table.Column<int>(type: "INTEGER", nullable: false),
-                    ImportedCount = table.Column<int>(type: "INTEGER", nullable: false),
-                    SkippedCount = table.Column<int>(type: "INTEGER", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_ImportLogs", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_ImportLogs_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -183,11 +153,6 @@ namespace BookBuddy.Data.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ImportLogs_UserId",
-                table: "ImportLogs",
-                column: "UserId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Loans_CollectionItemId",
                 table: "Loans",
                 column: "CollectionItemId");
@@ -207,9 +172,6 @@ namespace BookBuddy.Data.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "ImportLogs");
-
             migrationBuilder.DropTable(
                 name: "Loans");
 

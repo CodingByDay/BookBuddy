@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BookBuddy.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261126195001_InitialCreate")]
+    [Migration("20261126204850_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -30,23 +30,11 @@ namespace BookBuddy.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("CoverUrl")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("GoodreadsId")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Isbn13")
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("Pages")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int?>("PublishedYear")
                         .HasColumnType("INTEGER");
-
-                    b.Property<string>("Publisher")
-                        .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -65,9 +53,6 @@ namespace BookBuddy.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
-
-                    b.Property<DateTime?>("AcquiredOn")
-                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("AddedAt")
                         .HasColumnType("TEXT");
@@ -111,9 +96,6 @@ namespace BookBuddy.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Email")
                         .HasColumnType("TEXT");
 
@@ -139,38 +121,6 @@ namespace BookBuddy.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Contacts");
-                });
-
-            modelBuilder.Entity("BookBuddy.Models.ImportLog", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("ImportedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("ImportedCount")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("SkippedCount")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("TotalRows")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("ImportLogs");
                 });
 
             modelBuilder.Entity("BookBuddy.Models.Loan", b =>
@@ -259,15 +209,6 @@ namespace BookBuddy.Data.Migrations
                 });
 
             modelBuilder.Entity("BookBuddy.Models.Contact", b =>
-                {
-                    b.HasOne("BookBuddy.Models.User", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("BookBuddy.Models.ImportLog", b =>
                 {
                     b.HasOne("BookBuddy.Models.User", null)
                         .WithMany()

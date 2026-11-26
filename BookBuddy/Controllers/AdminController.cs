@@ -40,9 +40,7 @@ public class AdminController : Controller
         dto.Title = book.Title;
         dto.Author = book.Author;
         dto.Isbn13 = book.Isbn13;
-        dto.Pages = book.Pages;
         dto.PublishedYear = book.PublishedYear;
-        dto.Publisher = book.Publisher;
 
         ViewBag.Id = id;
         return View(dto);
@@ -67,9 +65,7 @@ public class AdminController : Controller
         book.Title = dto.Title;
         book.Author = dto.Author;
         book.Isbn13 = dto.Isbn13;
-        book.Pages = dto.Pages;
         book.PublishedYear = dto.PublishedYear;
-        book.Publisher = dto.Publisher;
         db.SaveChanges();
 
         TempData["Success"] = "Knjiga je izmenjena.";

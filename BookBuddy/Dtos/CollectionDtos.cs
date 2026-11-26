@@ -56,12 +56,6 @@ public class BookDto
 
     public string Isbn13 { get; set; }
 
-    [Range(1, 20000, ErrorMessage = "Broj strana nije ispravan.")]
-    public int? Pages { get; set; }
-
     [Range(0, 2100, ErrorMessage = "Godina nije ispravna.")]
     public int? PublishedYear { get; set; }
-
-    [MaxLength(150)]
-    public string Publisher { get; set; }
 }

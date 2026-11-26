@@ -27,17 +27,6 @@
             <span asp-validation-for="PublishedYear" class="text-danger"></span>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 mb-3">
-            <label asp-for="Publisher" class="form-label">Izdavač</label>
-            <input asp-for="Publisher" class="form-control">
-        </div>
-        <div class="col-md-6 mb-3">
-            <label asp-for="Pages" class="form-label">Broj strana</label>
-            <input asp-for="Pages" class="form-control">
-            <span asp-validation-for="Pages" class="text-danger"></span>
-        </div>
-    </div>
     <button type="submit" class="btn btn-primary">Sačuvaj</button>
     <a asp-action="Index" class="btn btn-link">Otkaži</a>
 </form>

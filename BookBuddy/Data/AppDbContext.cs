@@ -15,9 +15,8 @@ public class AppDbContext : DbContext
     public DbSet<CollectionItem> CollectionItems { get; set; }
     public DbSet<Contact> Contacts { get; set; }
     public DbSet<Loan> Loans { get; set; }
-    public DbSet<ImportLog> ImportLogs { get; set; }
 
-    /// OnModelCreating - jedinstveni indeksi, enum vrednosti kao tekst i strani kljucevi ka korisniku
+    /// OnModelCreating - jedinstveni indeksi, enum vrednosti kao tekst i strani kljuc kontakta ka korisniku
     protected override void OnModelCreating(ModelBuilder builder)
     {
         builder.Entity<User>().HasIndex(u => u.Email).IsUnique();
@@ -26,6 +25,5 @@ public class AppDbContext : DbContext
         builder.Entity<CollectionItem>().Property(i => i.Status).HasConversion<string>();
         builder.Entity<CollectionItem>().Property(i => i.Condition).HasConversion<string>();
         builder.Entity<Contact>().HasOne<User>().WithMany().HasForeignKey(c => c.UserId);
-        builder.Entity<ImportLog>().HasOne<User>().WithMany().HasForeignKey(l => l.UserId);
     }
 }

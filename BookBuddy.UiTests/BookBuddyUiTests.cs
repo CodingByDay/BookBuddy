@@ -113,21 +113,23 @@ public class BookBuddyUiTests : IDisposable
         Assert.Equal(before, driver.FindElements(By.CssSelector("#contactsTable tbody tr")).Count);
     }
 
-    /// TC5 - uvoz probnog Goodreads fajla prikazuje izvestaj
+    /// TC5 - rucno dodavanje nove knjige u kolekciju otvara njenu stranu sa statusom Dostupna
     [Fact]
-    public void GoodreadsImport_WithSampleFile_ShowsReport()
+    public void AddBook_Manually_OpensBookPageAsAvailable()
     {
+        string title = "Test knjiga " + DateTime.Now.Ticks;
         LogIn();
         driver.Navigate().GoToUrl(BaseUrl + "/Collection");
-        driver.FindElement(By.Id("importToggle")).Click();
 
-        string csvPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,
-            "..", "..", "..", "..", "docs", "sample_goodreads.csv"));
-        driver.FindElement(By.Id("csvFile")).SendKeys(csvPath);
-        driver.FindElement(By.Id("onlyOwned")).Click();
-        driver.FindElement(By.Id("importBtn")).Click();
+        driver.FindElement(By.Id("addToggle")).Click();
+        driver.FindElement(By.Id("Title")).SendKeys(title);
+        driver.FindElement(By.Id("Author")).SendKeys("Test Autor");
+        driver.FindElement(By.Id("Location")).SendKeys("Radna soba");
+        driver.FindElement(By.Id("saveBookBtn")).Click();
 
-        Assert.StartsWith("Uvezeno", TextOf("successMessage"));
+        Assert.Equal("Knjiga je dodata u kolekciju.", TextOf("successMessage"));
+        Assert.Equal(title, driver.FindElement(By.TagName("h1")).Text);
+        Assert.Equal("Dostupna", driver.FindElement(By.Id("statusBadge")).Text);
     }
 
     public void Dispose()
